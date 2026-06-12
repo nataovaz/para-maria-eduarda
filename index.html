@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#fbe3ec" />
+  <title>Maria Eduarda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Caveat:wght@500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== ABERTURA (o toque libera o som no iPhone) ===== -->
+  <section id="abertura">
+    <div class="abertura-conteudo">
+      <p class="abertura-ola">bom dia, meu amor</p>
+      <h1 class="abertura-titulo">tem uma coisa<br/>que eu fiz pra você</h1>
+      <p class="abertura-sub">coloca o som um pouquinho, vale a pena</p>
+      <button id="btn-entrar" class="btn-entrar">abrir</button>
+      <p class="abertura-assina">com amor, Natan</p>
+    </div>
+  </section>
+
+  <!-- ===== MÚSICA ===== -->
+  <audio id="musica" loop preload="auto">
+    <source src="musica/ultimo-romance.mp3" type="audio/mpeg" />
+  </audio>
+  <button id="controle-musica" class="controle-musica oculto" aria-label="Música">
+    <span class="onda"></span><span class="onda"></span><span class="onda"></span>
+  </button>
+
+  <!-- ===== CONTEÚDO ===== -->
+  <main id="conteudo" class="oculto">
+    <div class="ceu" id="ceu" aria-hidden="true"></div>
+
+    <!-- HERO -->
+    <header class="hero">
+      <p class="hero-tag">12 de junho, dia dos namorados</p>
+      <h1 class="hero-nome">Maria<br/>Eduarda</h1>
+      <p class="hero-sub">a mulher da minha vida</p>
+
+      <figure class="moldura destaque">
+        <img src="foto-aliancas.png" alt="Nossas alianças" />
+        <figcaption>o dia em que tudo começou</figcaption>
+      </figure>
+
+      <p class="scroll-dica">desliza pra baixo</p>
+    </header>
+
+    <!-- INTRO -->
+    <section class="secao">
+      <span class="secao-rotulo">antes de tudo</span>
+      <h2 class="secao-titulo">Pra você</h2>
+      <p class="paragrafo">
+        Esse site é um dos seus presentes de hoje. Eu fiz com calma, do meu jeito,
+        só pra você, mesmo sabendo que nenhum presente dá conta de explicar o
+        tamanho do que eu sinto.
+      </p>
+    </section>
+
+    <!-- CONTADOR -->
+    <section class="secao secao-creme">
+      <span class="secao-rotulo">o nosso tempo</span>
+      <h2 class="secao-titulo">A gente já tem</h2>
+      <div class="contador" id="contador">
+        <div class="bloco-tempo"><b id="dias">0</b><small>dias</small></div>
+        <div class="bloco-tempo"><b id="horas">0</b><small>horas</small></div>
+        <div class="bloco-tempo"><b id="minutos">0</b><small>minutos</small></div>
+        <div class="bloco-tempo"><b id="segundos">0</b><small>segundos</small></div>
+      </div>
+      <p class="paragrafo menor">desde 13 de dezembro de 2025</p>
+    </section>
+
+    <!-- 6 MESES -->
+    <section class="secao">
+      <span class="secao-rotulo">amanhã, dia 13</span>
+      <h2 class="secao-titulo">6 meses</h2>
+      <p class="paragrafo">
+        Amanhã a gente completa seis meses juntos. Passou rápido demais, do jeito
+        que só passa quando a gente tá feliz. E eu tô. Muito.
+      </p>
+    </section>
+
+    <!-- VÍDEO -->
+    <section class="secao secao-creme">
+      <span class="secao-rotulo">aperta o play</span>
+      <h2 class="secao-titulo">Um pedacinho nosso</h2>
+      <p class="paragrafo menor">quando você der play, a música para sozinha</p>
+      <figure class="moldura moldura-video">
+        <video id="video-nos" src="video-nos.mp4" playsinline preload="metadata" controls></video>
+      </figure>
+    </section>
+
+    <!-- GALERIA -->
+    <section class="secao">
+      <span class="secao-rotulo">a gente</span>
+      <h2 class="secao-titulo">Algumas nossas</h2>
+      <div class="galeria">
+        <figure class="moldura g1"><img src="foto-namoro.png" alt="Eu e a Maria Eduarda" /></figure>
+        <figure class="moldura g2"><img src="foto2.png" alt="Nós dois" /></figure>
+        <figure class="moldura g3"><img src="foto3.png" alt="Nós dois" /></figure>
+      </div>
+    </section>
+
+    <!-- CARTA -->
+    <section class="secao secao-creme">
+      <span class="secao-rotulo">pra ler com calma</span>
+      <h2 class="secao-titulo">Uma carta pra você</h2>
+
+      <div class="envelope-wrap" id="env-wrap">
+        <button class="envelope" id="envelope" aria-label="Abrir a carta">
+          <span class="env-base"></span>
+          <span class="env-flap"></span>
+          <span class="env-selo">♥</span>
+        </button>
+        <p class="env-dica" id="env-dica">toque para abrir</p>
+
+      <article class="carta">
+        <p>Maria Eduarda,</p>
+        <p>
+          Já te aviso, nem esse site dá conta de explicar o quanto eu te amo. Não tem
+          texto, foto ou música que descreva isso direito.
+        </p>
+        <p>
+          Eu amo o seu jeito. Amo o seu perfume, que fica comigo mesmo quando você
+          não tá por perto. Amo as coisas pequenas que você faz e que talvez nem
+          perceba. Eu reparo em tudo, e guardo tudo.
+        </p>
+        <p>
+          Eu sei dos meus defeitos, e não fujo deles. Mas todo dia eu quero melhorar
+          de verdade, pra ser o melhor namorado que eu posso ser pra você.
+        </p>
+        <p>
+          Você é a minha garota perfeita, a mulher da minha vida, e disso eu tenho
+          certeza todo dia.
+        </p>
+        <p>
+          Eu esperei muito por esse dia. Obrigado pelos seis meses, e por todos os que
+          ainda vêm. Te amo, Duda.
+        </p>
+        <p class="carta-assina">com amor, Natan</p>
+      </article>
+      </div>
+    </section>
+
+    <!-- APELIDOS -->
+    <section class="secao">
+      <span class="secao-rotulo">os meus preferidos</span>
+      <h2 class="secao-titulo">Como eu te chamo</h2>
+      <ul class="apelidos">
+        <li>a mulher da minha vida</li>
+        <li>minha gatucha</li>
+        <li>minha gatinha pspspsps</li>
+        <li>minha coelhinha</li>
+        <li>minha anjinha</li>
+        <li>minha garota perfeita</li>
+        <li>meu amor</li>
+      </ul>
+      <p class="paragrafo menor">e ainda inventei vários outros só pra você</p>
+    </section>
+
+    <!-- MOTIVOS -->
+    <section class="secao secao-creme">
+      <span class="secao-rotulo">alguns, entre tantos</span>
+      <h2 class="secao-titulo">Por que eu te amo</h2>
+      <ul class="motivos">
+        <li>pelo seu sorriso, que melhora qualquer dia</li>
+        <li>pelo seu jeito e pelo seu perfume</li>
+        <li>pela paz que eu sinto perto de você</li>
+        <li>por cada conversa boba que vira a melhor parte do dia</li>
+        <li>por ser você, simplesmente</li>
+      </ul>
+    </section>
+
+    <!-- ROLÊ GOURMET -->
+    <section class="secao">
+      <span class="secao-rotulo">o programa de hoje</span>
+      <h2 class="secao-titulo">Rolê Gourmet</h2>
+      <p class="paragrafo">
+        Hoje é a gente no Rolê Gourmet. Que seja um dia gostoso, sem pressa, do nosso
+        jeito. Eu só quero aproveitar cada minuto com você.
+      </p>
+    </section>
+
+    <!-- MÚSICA -->
+    <section class="secao secao-creme">
+      <span class="secao-rotulo">tocando agora</span>
+      <h2 class="secao-titulo">Último Romance</h2>
+      <p class="paragrafo menor">Los Hermanos, escolhi essa porque me lembra você</p>
+    </section>
+
+    <!-- MURAL DE FIGURINHAS -->
+    <section class="secao">
+      <span class="secao-rotulo">só porque são fofas</span>
+      <h2 class="secao-titulo">Um mural pra você</h2>
+      <div class="mural" id="mural"></div>
+    </section>
+
+    <!-- FINAL -->
+    <section class="secao final">
+      <h2 class="final-titulo">Eu te amo,<br/>Maria Eduarda</h2>
+      <p class="paragrafo">feliz dia dos namorados. aproveita o dia comigo.</p>
+      <p class="final-assina">feito com calma e com carinho, só pra você. com amor, Natan</p>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

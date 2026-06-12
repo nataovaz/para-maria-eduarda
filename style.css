@@ -1,0 +1,294 @@
+/* ============ BASE ============ */
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+:root{
+  --creme:#fff7f1;
+  --creme2:#fdece3;
+  --blush:#f8d7e2;
+  --rosa:#e58aa6;
+  --rosa-forte:#c2415a;
+  --vinho:#8c2f44;
+  --texto:#5a4147;
+  --texto-suave:#8a737a;
+  --linha:#f0d3d9;
+  --fig:96px; /* tamanho único das figurinhas */
+}
+
+html{ scroll-behavior:smooth; }
+body{
+  background:var(--creme);
+  color:var(--texto);
+  font-family:'Nunito',sans-serif;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+.oculto{ display:none !important; }
+img{ display:block; max-width:100%; }
+
+body::before{
+  content:"";
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:radial-gradient(rgba(197,65,90,.05) 1px, transparent 1px);
+  background-size:22px 22px;
+}
+
+/* ============ ABERTURA ============ */
+#abertura{
+  position:fixed; inset:0; z-index:100;
+  display:flex; align-items:center; justify-content:center;
+  text-align:center; padding:32px;
+  background:radial-gradient(120% 80% at 50% 0%, #fde7ee 0%, #fbd3e0 45%, #f4b8cb 100%);
+}
+.abertura-conteudo{ animation:surge .9s ease both; max-width:340px; }
+.abertura-ola{ font-family:'Caveat',cursive; font-size:30px; color:var(--rosa-forte); transform:rotate(-3deg); }
+.abertura-titulo{
+  font-family:'Fraunces',serif; font-weight:600; font-size:34px; line-height:1.15;
+  color:var(--vinho); margin:10px 0 16px; letter-spacing:-.5px;
+}
+.abertura-sub{ color:var(--texto); font-size:16px; margin-bottom:30px; }
+.btn-entrar{
+  font-family:'Nunito',sans-serif; font-weight:700; font-size:17px;
+  color:#fff; background:var(--rosa-forte); border:none;
+  padding:15px 46px; border-radius:40px; cursor:pointer; letter-spacing:.3px;
+  box-shadow:0 10px 26px rgba(194,65,90,.35); transition:transform .15s ease;
+}
+.btn-entrar:active{ transform:scale(.94); }
+.abertura-assina{ font-family:'Caveat',cursive; font-size:22px; color:var(--rosa-forte); margin-top:26px; }
+
+/* ============ CONTROLE MÚSICA ============ */
+.controle-musica{
+  position:fixed; top:calc(14px + env(safe-area-inset-top)); right:14px; z-index:90;
+  width:46px; height:46px; border-radius:50%; border:none; cursor:pointer;
+  background:rgba(255,255,255,.82); backdrop-filter:blur(8px);
+  box-shadow:0 6px 16px rgba(194,65,90,.22);
+  display:flex; align-items:center; justify-content:center; gap:3px;
+}
+.controle-musica .onda{ width:3px; height:16px; border-radius:3px; background:var(--rosa-forte); animation:equaliza 1s ease-in-out infinite; }
+.controle-musica .onda:nth-child(2){ animation-delay:.2s; }
+.controle-musica .onda:nth-child(3){ animation-delay:.4s; }
+.controle-musica.pausado .onda{ animation-play-state:paused; height:6px; opacity:.4; }
+
+/* ============ CÉU (pétalas) ============ */
+.ceu{ position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden; }
+.petala{ position:absolute; top:-30px; animation:cair linear infinite; opacity:.8; }
+
+/* ============ CONTEÚDO ============ */
+main{ position:relative; z-index:2; }
+
+/* HERO */
+.hero{
+  min-height:100svh; padding:64px 24px 48px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; position:relative; overflow:hidden;
+}
+.hero-tag{ font-family:'Caveat',cursive; font-size:22px; color:var(--rosa-forte); transform:rotate(-2deg); margin-bottom:8px; }
+.hero-nome{ font-family:'Fraunces',serif; font-weight:600; font-size:64px; line-height:.95; color:var(--vinho); letter-spacing:-1.5px; }
+.hero-sub{ font-family:'Caveat',cursive; font-size:26px; color:var(--rosa); margin-top:6px; }
+.scroll-dica{
+  position:absolute; bottom:24px; left:0; right:0;
+  font-size:13px; color:var(--texto-suave); letter-spacing:1px;
+  animation:flutua 1.8s ease-in-out infinite;
+}
+
+/* ============ MOLDURA FOFINHA (fotos e vídeo) ============ */
+.moldura{
+  background:#fff; padding:10px; border-radius:20px;
+  border:2px solid var(--blush);
+  box-shadow:0 14px 30px rgba(140,47,68,.16);
+  position:relative;
+}
+.moldura img, .moldura video{
+  width:100%; display:block; border-radius:13px;
+  aspect-ratio:1/1; object-fit:cover;
+}
+.moldura figcaption{
+  font-family:'Caveat',cursive; font-size:22px; color:var(--texto);
+  text-align:center; padding-top:6px;
+}
+/* coraçãozinho no canto */
+.moldura::after{
+  content:"♥"; position:absolute; top:-12px; right:-8px;
+  font-size:26px; color:var(--rosa-forte);
+  text-shadow:0 2px 4px rgba(140,47,68,.25); transform:rotate(12deg);
+}
+/* fita adesiva no topo */
+.moldura::before{
+  content:""; position:absolute; top:-11px; left:50%; transform:translateX(-50%) rotate(-3deg);
+  width:88px; height:22px; background:rgba(229,138,166,.4);
+  box-shadow:0 2px 6px rgba(0,0,0,.05); border-radius:2px;
+}
+.destaque{
+  width:250px; margin-top:30px; transform:rotate(-2deg);
+  animation:surge 1s ease both;
+}
+.destaque img{ aspect-ratio:4/5; }
+
+/* SEÇÕES */
+.secao{ position:relative; max-width:560px; margin:0 auto; padding:62px 26px; text-align:center; overflow:hidden; }
+.secao-creme{ background:var(--creme2); border-top:1px solid var(--linha); border-bottom:1px solid var(--linha); }
+.secao-rotulo{ display:inline-block; font-family:'Caveat',cursive; font-size:21px; color:var(--rosa-forte); transform:rotate(-1.5deg); margin-bottom:6px; }
+.secao-titulo{
+  font-family:'Fraunces',serif; font-weight:600; font-size:36px; line-height:1.1;
+  color:var(--vinho); letter-spacing:-.5px; margin-bottom:18px; overflow-wrap:break-word;
+}
+.paragrafo{ font-size:17px; max-width:42ch; margin:0 auto; color:var(--texto); }
+.paragrafo.menor{ font-size:15px; color:var(--texto-suave); margin:6px auto 16px; }
+
+/* CONTADOR */
+.contador{ display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin:6px 0; }
+.bloco-tempo{ background:#fff; border:1px solid var(--linha); border-radius:16px; padding:14px 8px; min-width:74px; box-shadow:0 8px 18px rgba(140,47,68,.08); }
+.bloco-tempo b{ display:block; font-family:'Fraunces',serif; font-size:30px; color:var(--rosa-forte); font-weight:600; }
+.bloco-tempo small{ font-size:12px; color:var(--texto-suave); letter-spacing:.5px; }
+
+/* VÍDEO */
+.moldura-video{ width:250px; margin:6px auto 0; transform:rotate(1.5deg); }
+.moldura-video video{ aspect-ratio:9/16; background:#f3dce3; }
+
+/* GALERIA */
+.galeria{ display:flex; flex-wrap:wrap; justify-content:center; gap:20px; margin-top:8px; }
+.galeria .moldura{ width:150px; }
+.galeria .g1{ transform:rotate(-3deg); }
+.galeria .g2{ transform:rotate(2.5deg); }
+.galeria .g3{ transform:rotate(-1.5deg); }
+
+/* ============ CARTA FECHADA (envelope) ============ */
+.envelope-wrap{ position:relative; }
+.envelope{
+  position:relative; width:250px; height:166px; margin:20px auto 0;
+  background:none; border:0; padding:0; cursor:pointer;
+  perspective:1100px; transition:opacity .5s ease, transform .5s ease, height .5s ease, margin .5s ease;
+  animation:flutua 3.4s ease-in-out infinite;
+}
+.envelope:active{ transform:scale(.97); }
+.env-base{
+  position:absolute; inset:0; border-radius:12px; z-index:2;
+  background:linear-gradient(160deg,#f8d6e1,#efbccb);
+  box-shadow:0 16px 34px rgba(140,47,68,.22);
+  overflow:hidden;
+}
+.env-base::before{ /* o "V" do bolso do envelope */
+  content:""; position:absolute; inset:0;
+  background:
+    linear-gradient(48deg, transparent calc(50% - 1px), rgba(140,47,68,.14) 50%, transparent calc(50% + 1px)),
+    linear-gradient(-48deg, transparent calc(50% - 1px), rgba(140,47,68,.14) 50%, transparent calc(50% + 1px));
+}
+.env-flap{
+  position:absolute; top:0; left:0; right:0; height:92px; z-index:4;
+  background:linear-gradient(#f3c4d3,#ecb3c4);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top center; backface-visibility:hidden;
+  transition:transform .65s cubic-bezier(.2,.7,.3,1.3), z-index 0s .35s;
+}
+.env-selo{
+  position:absolute; top:60px; left:50%; transform:translateX(-50%);
+  width:40px; height:40px; border-radius:50%; z-index:5;
+  background:radial-gradient(circle at 35% 30%, #e0708a, var(--rosa-forte));
+  color:#fff; font-size:20px; line-height:40px; text-align:center;
+  box-shadow:0 5px 12px rgba(140,47,68,.35); transition:opacity .35s ease, transform .35s ease;
+}
+.env-dica{
+  font-family:'Caveat',cursive; font-size:21px; color:var(--rosa-forte);
+  margin-top:14px; transition:opacity .3s ease; animation:flutua 2.4s ease-in-out infinite;
+}
+
+/* estado fechado: a carta fica escondida */
+.carta{
+  max-height:0; opacity:0; overflow:hidden;
+  transform:translateY(24px) scale(.96);
+  padding-top:0; padding-bottom:0; margin-top:0;
+  transition:max-height .9s ease, opacity .7s ease, transform .7s ease,
+             padding .7s ease, margin .7s ease;
+}
+
+/* estado ABERTO */
+.envelope-wrap.aberta .env-flap{ transform:rotateX(178deg); z-index:1; }
+.envelope-wrap.aberta .env-selo{ opacity:0; transform:translateX(-50%) scale(.4); }
+.envelope-wrap.aberta .envelope{
+  opacity:0; transform:scale(.8) translateY(-12px);
+  height:0; margin:0; pointer-events:none; animation:none;
+  transition-delay:.5s, .5s, .55s, .55s;
+}
+.envelope-wrap.aberta .env-dica{ opacity:0; height:0; margin:0; }
+.envelope-wrap.aberta .carta{
+  max-height:1400px; opacity:1; transform:none;
+  padding-top:30px; padding-bottom:30px; margin-top:6px;
+  transition-delay:.55s;
+}
+
+/* coraçõezinhos que sobem ao abrir */
+.env-coracao{
+  position:absolute; left:50%; top:40%; z-index:6; pointer-events:none;
+  font-size:18px; color:var(--rosa-forte); animation:sobeCoracao 1.1s ease-out forwards;
+}
+
+/* CARTA */
+.carta{
+  background:#fffdfb; border:1px solid transparent; border-radius:14px;
+  padding:0 26px; text-align:left; max-width:480px; margin:0 auto;
+  box-shadow:none;
+  background-image:repeating-linear-gradient(transparent, transparent 35px, #f6e2e7 35px, #f6e2e7 36px);
+}
+.envelope-wrap.aberta .carta{
+  border-color:var(--linha);
+  box-shadow:0 14px 32px rgba(140,47,68,.12);
+}
+.carta p{ font-size:16.5px; margin-bottom:14px; line-height:36px; }
+.carta-assina{ font-family:'Caveat',cursive; font-size:30px; color:var(--rosa-forte); text-align:right; margin-top:6px; }
+
+/* APELIDOS */
+.apelidos{ list-style:none; display:flex; flex-wrap:wrap; justify-content:center; gap:11px; max-width:460px; margin:4px auto 0; }
+.apelidos li{
+  font-family:'Caveat',cursive; font-size:22px; line-height:1; color:var(--vinho);
+  background:#fff; border:2px solid var(--blush); border-radius:30px;
+  padding:9px 17px 7px; box-shadow:0 6px 14px rgba(140,47,68,.1);
+}
+.apelidos li::before{ content:"♥ "; color:var(--rosa-forte); font-size:15px; }
+.apelidos li:nth-child(3n+1){ transform:rotate(-3deg); }
+.apelidos li:nth-child(3n+2){ transform:rotate(2deg); }
+.apelidos li:nth-child(3n+3){ transform:rotate(-1.5deg); }
+
+/* MOTIVOS */
+.motivos{ list-style:none; max-width:440px; margin:0 auto; text-align:left; }
+.motivos li{ background:#fff; border-left:3px solid var(--rosa); border-radius:10px; padding:13px 18px; margin-bottom:11px; font-size:16px; box-shadow:0 6px 14px rgba(140,47,68,.07); }
+.motivos li::first-letter{ text-transform:uppercase; }
+
+/* MURAL DE FIGURINHAS (todas do mesmo tamanho, moldura fofinha) */
+.mural{ display:flex; flex-wrap:wrap; justify-content:center; gap:14px; margin-top:10px; }
+.recorte{
+  width:var(--fig); height:var(--fig);
+  background:#fff; border-radius:18px; padding:9px;
+  border:2px solid var(--blush);
+  box-shadow:0 8px 16px rgba(140,47,68,.14);
+  display:flex; align-items:center; justify-content:center;
+}
+.recorte img{ width:100%; height:100%; object-fit:contain; }
+.mural .recorte:nth-child(3n+1){ transform:rotate(-4deg); }
+.mural .recorte:nth-child(3n+2){ transform:rotate(2deg); }
+.mural .recorte:nth-child(3n+3){ transform:rotate(4deg); }
+
+/* FINAL */
+.final{ padding:80px 26px 100px; }
+.final-titulo{ font-family:'Fraunces',serif; font-weight:600; font-size:44px; line-height:1.1; color:var(--vinho); margin-bottom:16px; letter-spacing:-.5px; }
+.final-assina{ font-family:'Caveat',cursive; font-size:24px; color:var(--rosa-forte); margin-top:24px; }
+
+/* ============ ANIMAÇÕES ============ */
+@keyframes surge{ from{opacity:0; transform:translateY(26px);} to{opacity:1; transform:translateY(0);} }
+@keyframes cair{ 0%{ transform:translateY(-30px) rotate(0); } 100%{ transform:translateY(108vh) rotate(300deg); } }
+@keyframes flutua{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-7px);} }
+@keyframes equaliza{ 0%,100%{ height:6px; } 50%{ height:16px; } }
+@keyframes sobeCoracao{
+  0%{ opacity:0; transform:translate(-50%,0) scale(.5); }
+  20%{ opacity:1; }
+  100%{ opacity:0; transform:translate(calc(-50% + var(--dx,0px)), -120px) scale(1.2); }
+}
+
+.reveal{ opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease; }
+.reveal.visivel{ opacity:1; transform:translateY(0); }
+
+@media (max-width:380px){
+  :root{ --fig:84px; }
+  .hero-nome{ font-size:54px; }
+  .secao-titulo{ font-size:32px; }
+  .destaque{ width:220px; }
+  .moldura-video{ width:220px; }
+}
